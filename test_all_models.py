@@ -24,7 +24,7 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger(__name__)
 
 
-def load_and_prepare_data(sample_size=3000):
+def load_and_prepare_data(sample_size=10000):
     """Load and prepare data for training."""
     logger.info(f"Loading data with sample size: {sample_size}")
     
@@ -397,7 +397,7 @@ def main():
     total_start_time = time.time()
     
     # 1. Load and prepare data
-    X_train, X_val, X_test, y_train, y_val, y_test = load_and_prepare_data(sample_size=3000)
+    X_train, X_val, X_test, y_train, y_val, y_test = load_and_prepare_data(sample_size=10000)
     
     # 2. Test baseline models
     baseline_results = test_baseline_models(X_train, y_train, X_val, y_val, X_test, y_test)
